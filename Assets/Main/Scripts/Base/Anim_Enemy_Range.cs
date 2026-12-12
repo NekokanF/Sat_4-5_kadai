@@ -38,12 +38,12 @@ public class Anim_Enemy_Range : MonoBehaviour
         {
             if (results[i] == null) continue;
 
-            if (results[i].TryGetComponent<Castle>(out var castle))
+            if (results[i].TryGetComponent<Castle>(out Castle castle))
             {
                 castle.OnDamage(enemy.atk);
                 Instantiate(effect,castle.transform.position + new Vector3(0, 0.5f, 0),Quaternion.identity);
             }
-            if (results[i].TryGetComponent<Unit>(out var unit))
+            if (results[i].TryGetComponent<Unit>(out Unit unit))
             {
                 unit.OnDamage(enemy.atk);
                 Instantiate(effect,unit.transform.position + new Vector3(0, 0.5f, 0), Quaternion.identity);
